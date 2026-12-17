@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Singapur turizmi — tahliliy portal</title>
+<meta name="description" content="Singapur turizmi bo'yicha kengaytirilgan tahliliy portal: turistlar, xarajatlar, mehmonxonalar, yangi maskanlar, tadbirlar, Tourism 2040 rejasi va O'zbekistondan sayohat ma'lumotlari.">
+<meta name="claude:search" content="Singapur turizmi bo'yicha o'zbekcha tahliliy portal (dashboard). Xalqaro turistlar soni, turist xarajatlari tarkibi, mehmonxona bandligi, yangi mehmonxonalar va maskanlar, F1 va boshqa tadbirlar, Tourism 2040 rejasi, O'zbekistondan viza va reyslar. Qorong'i dashboard uslubida, yon menyu va grafiklar bilan.">
+<style>
+:root{--bg:#0a1020;--panel:#111a2f;--panel2:#16213a;--ink:#eaf0ff;--mut:#9aa8c7;--line:#233152;--red:#ff4d5e;--amb:#ffb547;--cy:#4cc9f0;--grn:#52d6a1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,h4{margin:0;line-height:1.2}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 16px;border-right:1px solid var(--line);background:linear-gradient(180deg,#0e1730,#0a1020)}
+.brand{display:flex;gap:10px;align-items:center;margin-bottom:22px}
+.logo{width:38px;height:38px;border-radius:11px;background:conic-gradient(from 200deg,var(--red),var(--amb),var(--red));display:grid;place-items:center;font-weight:800;color:#1a0a0d;flex:none}
+.brand b{display:block;font-size:15px}.brand span{font-size:12px;color:var(--mut)}
+nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;font-size:14.5px;color:var(--mut);background:none;border:0;border-radius:10px;padding:9px 12px;cursor:pointer;margin-bottom:3px}
+nav button:hover{background:var(--panel)}
+nav button[aria-selected=true]{background:var(--panel2);color:var(--ink);box-shadow:inset 3px 0 0 var(--red)}
+nav i{font-style:normal;width:20px;text-align:center}
+@media(max-width:820px){
+ .app{grid-template-columns:1fr}
+ aside{height:auto;z-index:5;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
+ .brand{margin-bottom:8px}
+ nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+ nav button{width:auto;white-space:nowrap;margin:0;border:1px solid var(--line)}
+ nav button[aria-selected=true]{box-shadow:none;border-color:var(--red)}
+}
+</style>
+<div class="app">
+<aside>
+<div class="brand"><div class="logo">SG</div><div><b>Singapur turizmi</b><span>tahliliy portal · 2026</span></div></div>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="ko"><i>◈</i>Ko'rsatkichlar</button>
+<button role="tab" aria-selected="false" data-t="xa"><i>$</i>Turist xarajatlari</button>
+<button role="tab" aria-selected="false" data-t="jo"><i>▤</i>Mehmonxona bozori</button>
+<button role="tab" aria-selected="false" data-t="mk"><i>▲</i>Maskanlar va yangiliklar</button>
+<button role="tab" aria-selected="false" data-t="ta"><i>✦</i>Tadbirlar</button>
+<button role="tab" aria-selected="false" data-t="re"><i>◎</i>Tourism 2040 rejasi</button>
+<button role="tab" aria-selected="false" data-t="br"><i>★</i>Brendlar va xavflar</button>
+<button role="tab" aria-selected="false" data-t="ro"><i>☰</i>Mehmonxonalar ro'yxati</button>
+<button role="tab" aria-selected="false" data-t="uz"><i>✈</i>O'zbekistondan sayohat</button>
+<button role="tab" aria-selected="false" data-t="xr"><i>⌖</i>Xarita</button>
+<button role="tab" aria-selected="false" data-t="am"><i>✔</i>Amaliy ma'lumot</button>
+<button role="tab" aria-selected="false" data-t="ma"><i>ⓘ</i>Manbalar</button>
+</nav>
+</aside>
+
+<style>
+main{padding:28px clamp(16px,4vw,40px) 60px;max-width:1100px;width:100%}
+.panel{display:none}.panel.on{display:block}
+.panel>h2{font-size:28px}.lead{color:var(--mut);margin:6px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-bottom:8px}
+.big{font-size:30px;font-weight:800;letter-spacing:-.01em}
+.red{color:var(--red)}.amb{color:var(--amb)}.cy{color:var(--cy)}.grn{color:var(--grn)}
+.n{font-size:13px;color:var(--mut);margin-top:5px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:12px}
+.card h4{font-size:16px;margin-bottom:12px}
+svg.ch{width:100%;height:auto;display:block}
+svg text{fill:var(--mut);font-size:11px;font-family:inherit}
+svg .val{fill:var(--ink);font-weight:700}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.hbar{display:grid;grid-template-columns:104px 1fr 56px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.hbar .t{background:var(--panel2);border-radius:99px;overflow:hidden;position:relative;height:12px}
+.hbar i{display:block;height:12px;border-radius:99px;width:0;transition:width 1s ease}
+.hbar b{text-align:right}
+.dv .t{overflow:visible}.dv i{position:absolute;top:0;border-radius:4px}
+.dv .t::after{content:"";position:absolute;left:14%;top:-4px;bottom:-4px;width:1px;background:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+td.k{color:var(--mut);width:40%}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--amb)}
+.pill.ok{color:var(--grn)}.pill.soon{color:var(--cy)}
+.search{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin-bottom:12px}
+.search:focus{outline:2px solid var(--red)}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:18px;display:grid;gap:12px}
+.tl div{position:relative}.tl div::before{content:"";position:absolute;left:-24px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.tl b{color:var(--amb)}
+ul.src{margin:0;padding-left:20px}ul.src li{margin:6px 0}
+.warn{border-color:#6b5520;background:#241d0d;color:#f5dfa0;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px}
+</style>
+<style>
+.hero{position:relative;border-radius:20px;overflow:hidden;margin-bottom:22px;border:1px solid var(--line);background:linear-gradient(180deg,#1b2447 0%,#3a2750 55%,#7a3550 100%)}
+.hero svg{display:block;width:100%;height:auto}
+.hero .tx{position:absolute;left:20px;top:16px;right:20px}
+.hero .tx b{font-size:clamp(20px,4vw,32px);display:block;letter-spacing:-.01em}
+.hero .tx span{font-size:13.5px;color:#d8def5}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.stats span{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:13px;color:var(--mut)}
+.stats b{color:var(--ink)}
+.ill{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.ill .tile{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.ill svg{display:block;width:100%;height:auto}
+.ill .tile div{padding:12px 14px;font-size:14px}.ill .tile b{display:block;margin-bottom:2px}
+.ill .tile span{color:var(--mut);font-size:13px}
+</style>
+<style>.plb{font:inherit;font-size:13.5px;margin:4px 6px 4px 0;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}.plb:hover{border-color:var(--red)}tr.hr{cursor:pointer}tr.hr:hover{background:var(--panel2)}.bn{border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:0 0 16px}.bn svg{display:block;width:100%;height:110px}</style>
+<main>
+<div class="hero">
+<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g fill="#fff" opacity=".8"><circle cx="90" cy="70" r="1.6"/><circle cx="200" cy="40" r="1.2"/><circle cx="330" cy="90" r="1.5"/><circle cx="520" cy="35" r="1.3"/><circle cx="690" cy="60" r="1.6"/><circle cx="760" cy="110" r="1.2"/></g>
+<circle cx="640" cy="80" r="26" fill="#ffd9a0" opacity=".9"/>
+<g fill="#26203f"><rect x="20" y="150" width="34" height="110"/><rect x="60" y="125" width="28" height="135"/><rect x="95" y="165" width="40" height="95"/><rect x="145" y="140" width="30" height="120"/><rect x="560" y="155" width="36" height="105"/><rect x="605" y="130" width="30" height="130"/><rect x="645" y="160" width="42" height="100"/><rect x="700" y="120" width="32" height="140"/><rect x="740" y="150" width="44" height="110"/></g>
+<g fill="#33294f"><rect x="330" y="105" width="30" height="155"/><rect x="375" y="105" width="30" height="155"/><rect x="420" y="105" width="30" height="155"/><path d="M300 100 L490 100 L505 92 L300 92 Z"/><rect x="300" y="96" width="205" height="8" rx="4" fill="#40345f"/></g>
+<g fill="#ffb547" opacity=".8"><rect x="338" y="125" width="3" height="3"/><rect x="346" y="140" width="3" height="3"/><rect x="383" y="130" width="3" height="3"/><rect x="391" y="155" width="3" height="3"/><rect x="428" y="120" width="3" height="3"/><rect x="437" y="148" width="3" height="3"/></g>
+<g stroke="#4a3b6b" stroke-width="5" stroke-linecap="round"><path d="M205 260 V170"/><path d="M235 260 V185"/><path d="M265 260 V160"/></g>
+<g fill="#52d6a1" opacity=".85"><ellipse cx="205" cy="168" rx="22" ry="9"/><ellipse cx="235" cy="183" rx="20" ry="8"/><ellipse cx="265" cy="158" rx="24" ry="10"/></g>
+<rect y="236" width="800" height="24" fill="#1a1530"/>
+<path d="M0 240 Q100 232 200 240 T400 240 T600 240 T800 240 V260 H0Z" fill="#4cc9f0" opacity=".35"/>
+</svg>
+<div class="tx"><b>Singapur</b><span>Marina Bay · Gardens by the Bay · Sentosa · Mandai</span></div>
+</div>
+<div class="stats"><span>Aholi <b>6,21 mln</b></span><span>Turistlar 2025 <b>16,9 mln</b></span><span>Daromad <b>S$32,8 mlrd</b></span><span>Changi <b>69,98 mln</b></span><span>Mehmonxona bandligi <b>81,9%</b></span></div>
+
+<section class="panel on" id="p-ko"><h2>Asosiy ko'rsatkichlar</h2><p class="lead">Xalqaro tashrif buyuruvchilar va turizm daromadi (Singapur turizm kengashi, STB).</p>
+<div class="grid">
+<div class="card"><h3>Xalqaro turistlar 2025</h3><div class="big red">16,9 mln</div><div class="n">+2,3% (2024: 16,5 mln; 2019: 19,1 mln)</div></div>
+<div class="card"><h3>Turizm daromadi 2025</h3><div class="big amb">S$32,8 mlrd</div><div class="n">rekord, 2024-ga nisbatan ≈ +10% (prognoz S$29–30,5 mlrd edi)</div></div>
+<div class="card"><h3>Kechalab qolganlar 2025</h3><div class="big cy">12,4 mln</div><div class="n">2019-yil darajasining ≈ 85,4% i</div></div>
+<div class="card"><h3>Changi aeroporti 2025</h3><div class="big grn">69,98 mln</div><div class="n">yo'lovchi, rekord (+3,4%); 374 000 reys, 2,08 mln t yuk</div></div>
+<div class="card"><h3>Kruiz 2025</h3><div class="big cy">375 reys</div><div class="n">+10%; yo'lovchilar 2 mln dan ortiq (+9%)</div></div>
+<div class="card"><h3>Iqtisodiyotdagi o'rni</h3><div class="big amb">6,0%</div><div class="n">turizm xizmatlar eksportining ulushi (2024, taxminiy)</div></div>
+</div>
+<div class="two">
+<div class="card"><h4>Xalqaro turistlar (mln)</h4><svg class="ch" id="c1" viewBox="0 0 400 220"></svg><div class="note">2026 — STB prognozi: 17–18 mln (grafikda o'rtasi).</div></div>
+<div class="card"><h4>Turizm daromadi (S$ mlrd)</h4><svg class="ch" id="c2" viewBox="0 0 400 220"></svg><div class="note">2026 prognozi S$31–32,5 mlrd; 2040 maqsadi S$47–50 mlrd (grafikda o'rtasi).</div></div>
+</div>
+<div class="card" style="margin-top:12px"><h4>Eng ko'p turist keladigan bozorlar, 2025 (mln)</h4><div id="mk1"></div></div>
+<div class="card" style="margin-top:12px"><h4>Muhim voqealar</h4><div class="tl">
+<div><b>2024</b> — Xitoydan turistlar 126% ga oshdi (30 kunlik o'zaro vizasiz rejim joriy etilgach). Daromad S$29,8 mlrd.</div>
+<div><b>2025</b> — daromad rekordga yetdi: S$32,8 mlrd. Changi aeroporti rekord yo'lovchi qabul qildi.</div>
+<div><b>2025-oktabr</b> — Formula 1 Gran-pri davrida mehmonxonalar tarixiy narx rekordlarini o'rnatdi.</div>
+<div><b>2026-may</b> — Mandai yovvoyi tabiat qo'riqxonasi to'liq ochildi; STB 2026 uchun 17–18 mln turist va S$31–32,5 mlrd daromad prognoz qildi.</div>
+<div><b>2026-iyul</b> — Sentosa va Brani orolini birlashtiruvchi «Greater Sentosa» bosh rejasi e'lon qilindi.</div>
+</div></div></section>
+
+<section class="panel" id="p-xa"><h2>Turist xarajatlari</h2><p class="lead">Turistlar pulni nimaga sarflayapti: tajribalar va ovqatlanish o'sib, xarid va mehmonxona nisbatan orqada.</p><div class="bn"><svg viewBox="0 0 800 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="110" fill="#2a2210"/><g fill="#ffb547"><circle cx="120" cy="60" r="30"/><circle cx="190" cy="72" r="24" opacity=".7"/><circle cx="250" cy="50" r="18" opacity=".5"/></g><text x="120" y="70" text-anchor="middle" style="fill:#2a2210;font-size:28px;font-weight:800">$</text><g fill="#ff4d5e"><rect x="420" y="45" width="60" height="50" rx="6"/><rect x="500" y="35" width="60" height="60" rx="6" fill="#4cc9f0"/><rect x="580" y="50" width="60" height="45" rx="6" fill="#52d6a1"/></g><g fill="none" stroke="#2a2210" stroke-width="4"><path d="M440 45q10-22 20 0M520 35q10-22 20 0M600 50q10-22 20 0"/></g></svg></div>
+<div class="grid">
+<div class="card"><h3>Yanvar–sentabr 2025</h3><div class="big amb">S$23,9 mlrd</div><div class="n">+6,5% (bu davr uchun eng yuqori ko'rsatkich)</div></div>
+<div class="card"><h3>Ko'ngilochar va ko'rish joylari</h3><div class="big red">+15%</div><div class="n">2025-yil yanvar–sentabr (2024: +25%)</div></div>
+<div class="card"><h3>Ovqatlanish (F&amp;B)</h3><div class="big cy">+15%</div><div class="n">2025-yil yanvar–sentabr (2024: +6%)</div></div>
+<div class="card"><h3>Xitoyliklar ovqatlanishi</h3><div class="big grn">+19%</div><div class="n">umumiy xarajatlari esa +3%</div></div>
+</div>
+<div class="two">
+<div class="card"><h4>2024-yil, 2019 ga nisbatan o'zgarish (%)</h4><div id="dv"></div><div class="note">Ovqatlanish 2019-yildan 71% ga oshgan, xarid va mehmonxona hali 2019 darajasidan past.</div></div>
+<div class="card"><h4>2024-yilda o'sish (%)</h4><div id="g24"></div><div class="note">Ko'ngilochar va ko'rish joylari (SEG), mehmonxona, ovqatlanish, xarid.</div></div>
+</div>
+<div class="two">
+<div class="card"><h4>Eng ko'p daromad keltirgan bozorlar (S$ mlrd)</h4><div id="trm"></div><div class="note">Ko'ngilochar va ko'rish joylari hisobga olinmagan (tijorat sirlari sababli). 2024 — butun yil, 2025 — yanvar–sentabr.</div></div>
+<div class="card"><h4>Boshqa ma'lumotlar</h4><table>
+<tr><td class="k">Gran-pri 2025 tomoshabinlari</td><td><b>300 641</b> (+11,7%), uch kunda</td></tr>
+<tr><td class="k">Mehmonxonalar ulushi</td><td>turizm daromadining ≈ 20%</td></tr>
+<tr><td class="k">Yangi xonalar 2025</td><td>644 ta yangi mehmonxona xonasi qo'shildi</td></tr>
+<tr><td class="k">Xarajat tarkibi</td><td>mehmonxona, ovqatlanish, xarid, ko'ngilochar, mahalliy transport, tibbiyot, boshqa</td></tr>
+</table></div></div></section>
+
+<section class="panel" id="p-jo"><h2>Mehmonxona bozori</h2><p class="lead">Bandlik, narxlar, xonalar fondi va yangi loyihalar.</p><div class="bn"><svg viewBox="0 0 800 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="110" fill="#101a3a"/><rect x="120" y="15" width="90" height="95" fill="#2a3a6b"/><rect x="230" y="40" width="70" height="70" fill="#33478a"/><g fill="#ffb547"><rect x="130" y="25" width="10" height="10"/><rect x="130" y="47" width="10" height="10"/><rect x="130" y="69" width="10" height="10"/><rect x="130" y="91" width="10" height="10"/><rect x="155" y="25" width="10" height="10"/><rect x="155" y="47" width="10" height="10"/><rect x="155" y="69" width="10" height="10"/><rect x="155" y="91" width="10" height="10"/><rect x="180" y="25" width="10" height="10"/><rect x="180" y="47" width="10" height="10"/><rect x="180" y="69" width="10" height="10"/><rect x="180" y="91" width="10" height="10"/></g><g fill="#ffb547" opacity=".7"><rect x="245" y="52" width="10" height="10"/><rect x="245" y="72" width="10" height="10"/><rect x="245" y="92" width="10" height="10"/><rect x="270" y="52" width="10" height="10"/><rect x="270" y="72" width="10" height="10"/><rect x="270" y="92" width="10" height="10"/></g><g fill="#4cc9f0"><rect x="480" y="62" width="160" height="26" rx="6"/><rect x="480" y="45" width="40" height="20" rx="8" fill="#eaf0ff"/><rect x="480" y="88" width="8" height="16"/><rect x="632" y="88" width="8" height="16"/></g></svg></div>
+<div class="grid">
+<div class="card"><h3>O'rtacha bandlik 2025</h3><div class="big cy">81,9%</div><div class="n">2024: 81,4%; yanvar–oktabr: 82,19%; 2019: 86,93%</div></div>
+<div class="card"><h3>O'rtacha xona narxi</h3><div class="big amb">S$273,56</div><div class="n">−1% yil davomida</div></div>
+<div class="card"><h3>RevPAR</h3><div class="big grn">S$224,04</div><div class="n">−0,4%; mavjud xona boshiga daromad</div></div>
+<div class="card"><h3>Xonalar fondi (2023)</h3><div class="big red">≈ 72 680</div><div class="n">mehmonxona va shunga o'xshash joylarda; 2024–2025 da yana ≈ 3 300 xona (+4,6%) kutilgan</div></div>
+<div class="card"><h3>Mehmonxona bitimlari 2025</h3><div class="big cy">S$1,2 mlrd+</div><div class="n">investitsiya hajmi</div></div>
+<div class="card"><h3>Yangi xonalar 2025</h3><div class="big amb">644</div><div class="n">STB hisobotida (2025)</div></div>
+</div>
+<div class="two">
+<div class="card"><h4>Mehmonxona bandligi (%)</h4><svg class="ch" id="c3" viewBox="0 0 400 220"></svg><div class="note">2025 — STB: 81,9%.</div></div>
+<div class="card"><h4>Mehmonxonalar hajmi bo'yicha (2023)</h4><svg class="ch" id="c4" viewBox="0 0 400 220"></svg><div class="note">Kichik: 100 xonagacha; katta: 300 dan ortiq. «O'rta» ulushi ayirish yo'li bilan hisoblangan.</div></div>
+</div>
+<div class="card" style="margin-top:12px"><h4>Gran-pri ta'siri</h4><table>
+<tr><td class="k">2025-yil 3-oktabr bandligi</td><td><b>95,9%</b></td></tr>
+<tr><td class="k">O'sha kuni o'rtacha narx (ADR)</td><td><b>S$757,62</b></td></tr>
+<tr><td class="k">Oktabr oyi: bandlik · ADR · RevPAR</td><td><b>82,8% · S$384,15 · S$317,96</b></td></tr>
+</table><div class="note">Yangi xonalar ko'payishi sababli yanvar–oktabrda ADR ≈ 4% pasaygan (DBS tahlili).</div></div>
+<div class="card" style="margin-top:12px;overflow-x:auto"><h4>Yangi mehmonxonalar</h4><table>
+<tr><th>Nomi</th><th>Joyi</th><th>Tafsilot</th><th>Holat</th></tr>
+<tr><td><b>Raffles Sentosa Singapore</b></td><td>Sentosa</td><td>mamlakatdagi birinchi to'liq villali mehmonxona</td><td><span class="pill ok">2025-mart</span></td></tr>
+<tr><td><b>Mandai Rainforest Resort by Banyan Tree</b></td><td>Mandai</td><td>338 xona, daraxt ustidagi uylar</td><td><span class="pill ok">2025-noyabr</span></td></tr>
+<tr><td><b>The Laurus</b></td><td>Resorts World Sentosa</td><td>183 syuit</td><td><span class="pill ok">2025</span></td></tr>
+<tr><td><b>Varel Singapore</b> (Tribute Portfolio, Marriott)</td><td>Bras Basah</td><td>san'at va madaniyat tumani yaqinida</td><td><span class="pill soon">2026</span></td></tr>
+<tr><td><b>NoMad Singapore</b></td><td>Orchard Road</td><td>Osiyo-Tinch okeani mintaqasida birinchisi</td><td><span class="pill soon">2027</span></td></tr>
+</table></div></section>
+
+<section class="panel" id="p-mk"><h2>Maskanlar va yangiliklar</h2><p class="lead">2026–2027-yillarda turistlarni jalb qiladigan yangi joylar.</p>
+<div class="ill">
+<div class="tile"><svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#0f2a2a"/><g stroke="#2c6b5a" stroke-width="6" stroke-linecap="round"><path d="M70 150V70"/><path d="M150 150V45"/><path d="M230 150V80"/></g><g fill="#52d6a1"><ellipse cx="70" cy="66" rx="34" ry="13"/><ellipse cx="150" cy="41" rx="40" ry="15"/><ellipse cx="230" cy="76" rx="34" ry="13"/></g><circle cx="250" cy="25" r="12" fill="#ffd9a0"/></svg><div><b>Mandai</b><span>Yovvoyi tabiat qo'riqxonasi, 2026</span></div></div>
+<div class="tile"><svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#101a3a"/><g fill="#2a3a6b"><rect x="100" y="45" width="26" height="105"/><rect x="137" y="45" width="26" height="105"/><rect x="174" y="45" width="26" height="105"/></g><rect x="82" y="38" width="136" height="9" rx="4" fill="#4cc9f0"/><rect y="132" width="300" height="18" fill="#4cc9f0" opacity=".35"/></svg><div><b>Marina Bay</b><span>Mehmonxonalar va Gran-pri trassasi</span></div></div>
+<div class="tile"><svg viewBox="0 0 300 150"><rect width="300" height="150" fill="#2a1a2f"/><circle cx="220" cy="45" r="22" fill="#ffb547"/><path d="M0 110 Q75 90 150 110 T300 110 V150 H0Z" fill="#4cc9f0" opacity=".5"/><g stroke="#ff4d5e" stroke-width="3"><path d="M60 110V60M60 60L120 40"/></g><circle cx="120" cy="40" r="5" fill="#ff4d5e"/></svg><div><b>Sentosa va Brani</b><span>«Greater Sentosa» bosh rejasi</span></div></div>
+</div>
+<div class="grid">
+<div class="card"><h3>Mandai qo'riqxonasi</h3><div class="big grn">2026-may</div><div class="n">10 yillik qayta qurish yakunlandi: to'liq ochilish 29-may; beshta park, eko-kurort</div></div>
+<div class="card"><h3>Sentosa</h3><div class="big cy">Brani bilan</div><div class="n">«Greater Sentosa» bosh rejasi (2026-iyul): Brani oroli (120 ga) qo'shiladi</div></div>
+<div class="card"><h3>Disney kruiz</h3><div class="big red">2026-mart</div><div class="n">Disney Adventure kemasi Singapurdan oilaviy reyslar boshladi</div></div>
+</div>
+<div class="card" style="margin-top:12px;overflow-x:auto"><h4>Yangi ochilgan joylar</h4><table>
+<tr><th>Nomi</th><th>Tafsilot</th><th>Sana</th></tr>
+<tr><td><b>Curiosity Cove</b> (Mandai)</td><td>bolalar uchun tabiat maskani</td><td>2025-21-noyabr</td></tr>
+<tr><td><b>Exploria</b> (Mandai)</td><td>yangi yopiq maskan</td><td>2026-3-mart</td></tr>
+<tr><td><b>Rainforest Wild Adventure EAST</b></td><td>Mandai ning yangi qismi</td><td>2026-20-may</td></tr>
+<tr><td><b>Skyslides by Klook</b></td><td>Skypark Sentosa da slaydlar</td><td>2026-7-iyun</td></tr>
+<tr><td><b>Singapore Oceanarium</b></td><td>Resorts World Sentosa da yangi akvarium</td><td>2025–2026</td></tr>
+</table></div>
+<div class="card" style="margin-top:12px;overflow-x:auto"><h4>Mashhur maskanlarga taxminiy kirish narxlari</h4><table>
+<tr><th>Maskan</th><th>Dan (S$)</th></tr>
+<tr><td>Marina Bay Sands Skypark</td><td>35</td></tr>
+<tr><td>Singapore Zoo (tramvay bilan)</td><td>41,40</td></tr>
+<tr><td>Gardens by the Bay: Cloud Forest, Flower Dome, Supertree Observatory</td><td>60</td></tr>
+<tr><td>Universal Studios Singapore</td><td>75–83</td></tr>
+<tr><td>Mandai Wildlife Destination Pass</td><td>98</td></tr>
+</table><div class="note">Narxlar bilet sotuvchi platforma (Headout) bo'yicha, aksiyalarga qarab o'zgaradi. Rasmiy narxni maskanning o'z saytidan tekshiring.</div></div></section>
+
+<section class="panel" id="p-ta"><h2>Tadbirlar</h2><p class="lead">Katta tadbirlar mehmonxona narxlari va xarajatlarni oshiradi.</p><div class="bn"><svg viewBox="0 0 800 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="110" fill="#2a0f18"/><path d="M60 80 Q120 20 220 60 T380 40 Q430 70 380 90 T240 95 Q140 100 60 80Z" fill="none" stroke="#ff4d5e" stroke-width="8"/><g><rect x="520" y="25" width="14" height="14" fill="#10131f"/><rect x="520" y="39" width="14" height="14" fill="#eaf0ff"/><rect x="520" y="53" width="14" height="14" fill="#10131f"/><rect x="520" y="67" width="14" height="14" fill="#eaf0ff"/><rect x="534" y="25" width="14" height="14" fill="#eaf0ff"/><rect x="534" y="39" width="14" height="14" fill="#10131f"/><rect x="534" y="53" width="14" height="14" fill="#eaf0ff"/><rect x="534" y="67" width="14" height="14" fill="#10131f"/><rect x="548" y="25" width="14" height="14" fill="#10131f"/><rect x="548" y="39" width="14" height="14" fill="#eaf0ff"/><rect x="548" y="53" width="14" height="14" fill="#10131f"/><rect x="548" y="67" width="14" height="14" fill="#eaf0ff"/><rect x="562" y="25" width="14" height="14" fill="#eaf0ff"/><rect x="562" y="39" width="14" height="14" fill="#10131f"/><rect x="562" y="53" width="14" height="14" fill="#eaf0ff"/><rect x="562" y="67" width="14" height="14" fill="#10131f"/><rect x="576" y="25" width="14" height="14" fill="#10131f"/><rect x="576" y="39" width="14" height="14" fill="#eaf0ff"/><rect x="576" y="53" width="14" height="14" fill="#10131f"/><rect x="576" y="67" width="14" height="14" fill="#eaf0ff"/><rect x="590" y="25" width="14" height="14" fill="#eaf0ff"/><rect x="590" y="39" width="14" height="14" fill="#10131f"/><rect x="590" y="53" width="14" height="14" fill="#eaf0ff"/><rect x="590" y="67" width="14" height="14" fill="#10131f"/></g><rect x="516" y="22" width="3" height="80" fill="#9aa8c7"/><g fill="#ffb547"><circle cx="700" cy="30" r="3"/><circle cx="720" cy="42" r="3"/><circle cx="680" cy="45" r="3"/><circle cx="700" cy="60" r="3"/><circle cx="740" cy="25" r="2"/></g></svg></div>
+<div class="grid">
+<div class="card"><h3>F1 Singapur Gran-prisi 2026</h3><div class="big red">9–11 oktabr</div><div class="n">birinchi marta sprint formati bilan; Marina Bay ko'cha trassasi</div></div>
+<div class="card"><h3>F1 Singapur Gran-prisi 2027</h3><div class="big amb">8–10 oktabr</div><div class="n">kalendarda 24 bosqichdan 18-si; trassa uzunligi 4,927 km</div></div>
+<div class="card"><h3>Gran-pri 2025 tomoshabin</h3><div class="big cy">300 641</div><div class="n">uch kun davomida, +11,7%</div></div>
+<div class="card"><h3>Eng katta MICE tadbiri</h3><div class="big grn">25 000</div><div class="n">Herbalife Extravaganza 2026 ga kutilayotgan mehmonlar</div></div>
+</div>
+<div class="card" style="margin-top:12px"><h4>2026-yilda STB e'lon qilgan tadbirlar</h4><table>
+<tr><td class="k">Sport</td><td>Formula 1 Gran-prisi, WTA500 Singapur tennis ochiq turniri, T100 Singapur, Elite Pickleball xalqaro chempionati</td></tr>
+<tr><td class="k">Madaniyat</td><td>Singapur xalqaro san'at festivali, Cirque du Soleil «KOOZA»</td></tr>
+<tr><td class="k">Bayram dasturlari</td><td>Christmas on a Great Street, Christmas Wonderland</td></tr>
+<tr><td class="k">MICE</td><td>masalan, ASCO Breakthrough (onkologiya anjumani)</td></tr>
+</table><div class="note">Gran-pri haftasida mehmonxonalar bandligi 95% ga yetgan, shuning uchun bu kunlarga oldindan band qilish kerak.</div></div></section>
+
+<section class="panel" id="p-re"><h2>Tourism 2040 rejasi</h2><p class="lead">Singapur «hajm o'rniga qiymat» yo'nalishini tanlagan: turistlar sonidan ko'ra daromadni oshirish.</p><div class="bn"><svg viewBox="0 0 800 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="110" fill="#0f2a22"/><g fill="none" stroke="#52d6a1" stroke-width="5"><circle cx="150" cy="55" r="45"/><circle cx="150" cy="55" r="28"/></g><circle cx="150" cy="55" r="10" fill="#ff4d5e"/><path d="M150 55L215 10" stroke="#ffb547" stroke-width="4"/><polyline points="330,95 420,70 500,78 600,40 700,18" fill="none" stroke="#4cc9f0" stroke-width="6" stroke-linejoin="round"/><path d="M700 18l-16 2 8 12z" fill="#4cc9f0"/></svg></div>
+<div class="grid">
+<div class="card"><h3>2040 maqsadi</h3><div class="big amb">S$47–50 mlrd</div><div class="n">turizm daromadi</div></div>
+<div class="card"><h3>MICE (anjumanlar)</h3><div class="big cy">× 3</div><div class="n">S$1,4 mlrd (2019) dan S$4,5 mlrd (2040) gacha; umumiy daromaddagi ulushi 4% dan 10% gacha</div></div>
+<div class="card"><h3>Barqarorlik</h3><div class="big grn">60%</div><div class="n">mehmonxona xonalari xalqaro barqarorlik sertifikatiga ega bo'lishi (2025 oxirigacha maqsad)</div></div>
+</div>
+<div class="card" style="margin-top:12px"><h4>Uch ustun</h4>
+<table><tr><td style="width:36px"><span class="pill">1</span></td><td><b>Kelajak talabini shakllantirish</b> — yuqori o'sishli segmentlarni egallash.</td></tr>
+<tr><td><span class="pill">2</span></td><td><b>Maskanning jozibasini oshirish</b> — yangi mahsulot va tajribalar.</td></tr>
+<tr><td><span class="pill">3</span></td><td><b>Kelajakka tayyor soha</b> — ishchi kuchi, raqamlashtirish, barqarorlik.</td></tr></table></div>
+<div class="card" style="margin-top:12px"><h4>Daromad: haqiqat va maqsad (S$ mlrd)</h4><div id="goal"></div></div></section>
+
+<section class="panel" id="p-br"><h2>Brendlar va xavflar</h2><p class="lead">Bozor tuzilishi va ehtiyot bo'lish kerak bo'lgan jihatlar.</p><div class="bn"><svg viewBox="0 0 800 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="110" fill="#2a1c10"/><g fill="#ffb547"><path transform="translate(110,45) scale(1)" d="M0-24l7 16 17 2-13 12 4 17-15-9-15 9 4-17-13-12 17-2z"/><path transform="translate(170,45) scale(1)" d="M0-24l7 16 17 2-13 12 4 17-15-9-15 9 4-17-13-12 17-2z"/><path transform="translate(230,45) scale(1)" d="M0-24l7 16 17 2-13 12 4 17-15-9-15 9 4-17-13-12 17-2z"/><path transform="translate(290,45) scale(1)" d="M0-24l7 16 17 2-13 12 4 17-15-9-15 9 4-17-13-12 17-2z"/><path transform="translate(350,45) scale(1)" d="M0-24l7 16 17 2-13 12 4 17-15-9-15 9 4-17-13-12 17-2z"/></g><path d="M600 20l50 80H550z" fill="#ff4d5e"/><rect x="598" y="48" width="4" height="28" fill="#2a1c10"/><circle cx="600" cy="86" r="3" fill="#2a1c10"/></svg></div>
+<div class="two" style="margin-top:0">
+<div class="card"><h4>Bozor tahlili</h4><table>
+<tr><td class="k">Hashamatli segment</td><td>boshqa segmentlardan yaxshi natija ko'rsatmoqda (Cushman &amp; Wakefield, 2026)</td></tr>
+<tr><td class="k">Xona narxi</td><td>Osiyodagi eng yuqori narxlardan biri</td></tr>
+<tr><td class="k">Investitsiya</td><td>2025-yilda mehmonxona bitimlari S$1,2 mlrd dan oshdi</td></tr>
+<tr><td class="k">Raqamlashtirish</td><td>mehmonxona kichik korxonalarining 90% dan ortig'i kamida bitta raqamli yechimni qo'llaydi</td></tr>
+<tr><td class="k">Litsenziya</td><td>4 va undan ortiq xonali mehmonxona uchun Mehmonxonalar litsenziya kengashi ruxsati kerak</td></tr>
+</table></div>
+<div class="card"><h4>Xavflar</h4><table>
+<tr><td class="k">Global noaniqlik</td><td>STB (2026-may): talab bundan keyingi oylarda pasayishi mumkin</td></tr>
+<tr><td class="k">Xona taklifi</td><td>yangi xonalar narxlarga bosim qilgan: RevPAR sal pasaygan</td></tr>
+<tr><td class="k">Valyuta</td><td>kuchli Singapur dollari sayohat talabini jilovlaydi</td></tr>
+<tr><td class="k">Tiklanish</td><td>turistlar soni 2019-yildagi 19,1 mln dan hali past</td></tr>
+</table></div></div></section>
+
+<section class="panel" id="p-ro"><h2>Yirik mehmonxonalar</h2><p class="lead">Mashhur mehmonxonalar ro'yxati (qidiruv bilan).</p><div class="bn"><svg viewBox="0 0 800 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="110" fill="#161b33"/><g fill="#33478a"><rect x="80" y="40" width="40" height="70"/><rect x="130" y="20" width="50" height="90"/><rect x="190" y="50" width="35" height="60"/><rect x="560" y="30" width="45" height="80"/><rect x="615" y="55" width="40" height="55"/></g><g fill="#eaf0ff" opacity=".85"><rect x="280" y="30" width="220" height="10" rx="5"/><rect x="280" y="55" width="180" height="10" rx="5"/><rect x="280" y="80" width="200" height="10" rx="5"/></g></svg></div>
+<input id="q" class="search" type="search" placeholder="Nomi, hudud yoki guruh bo'yicha qidirish…">
+<div class="card" style="overflow-x:auto"><table id="reg"><thead><tr><th>Nomi</th><th>Hudud</th><th>Xonalar</th><th>Izoh</th></tr></thead><tbody></tbody></table></div>
+<div class="card" id="det" style="display:none;margin-top:12px"></div>
+<div class="note">Bu to'liq reyestr emas: faqat ochiq manbalarda tasdiqlangan yirik mehmonxonalar. Rasmiy ro'yxat uchun data.gov.sg dagi «Hotels» (Mehmonxonalar litsenziya kengashi) to'plamidan foydalaning. Xonalar soni manbaga qarab farq qilishi mumkin.</div></section>
+
+<section class="panel" id="p-uz"><h2>O'zbekistondan sayohat</h2><p class="lead">Singapurga borish uchun viza va reyslar bo'yicha ma'lumot.</p><div class="bn"><svg viewBox="0 0 800 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="110" fill="#10243a"/><path d="M60 85 Q300 -10 740 70" fill="none" stroke="#4cc9f0" stroke-width="3" stroke-dasharray="8 8"/><g transform="translate(420,32) rotate(18)" fill="#eaf0ff"><path d="M0 0l60 10-60 10 10-10z"/><path d="M20 10l-12-24 6 0 22 18z"/><path d="M20 10l-12 24 6 0 22-18z"/></g><circle cx="80" cy="85" r="8" fill="#52d6a1"/><circle cx="740" cy="70" r="8" fill="#ff4d5e"/><text x="80" y="105" text-anchor="middle">Toshkent</text><text x="740" y="95" text-anchor="middle">Singapur</text></svg></div>
+<div class="grid">
+<div class="card"><h3>Viza</h3><div class="big amb">Kerak</div><div class="n">ko'pchilik manbalarga ko'ra O'zbekiston fuqarolari uchun elektron viza (e-Visa) talab qilinadi</div></div>
+<div class="card"><h3>Raqamli kirish kartasi</h3><div class="big cy">SG Arrival Card</div><div class="n">barcha kelganlar kirishdan oldin onlayn to'ldiradi</div></div>
+<div class="card"><h3>To'g'ridan-to'g'ri reys</h3><div class="big red">Hozir yo'q</div><div class="n">2026-yil iyul holatida Toshkent–Singapur to'g'ridan-to'g'ri reysi mavjud emas</div></div>
+<div class="card"><h3>Eng arzon qaytish chiptasi</h3><div class="big grn">≈ S$740</div><div class="n">Trip.com ma'lumoti: Toshkentdan, bitta almashinuv bilan; narx o'zgaradi</div></div>
+</div>
+<div class="card" style="margin-top:12px"><h4>Viza qanday olinadi</h4><table>
+<tr><td class="k">Ariza</td><td>to'g'ridan-to'g'ri topshirib bo'lmaydi: Singapurdagi mahalliy kontakt yoki vakolatli sayohat agentligi ICA ning SAVE tizimi orqali topshiradi</td></tr>
+<tr><td class="k">Natija</td><td>tasdiqlansa e-Visa elektron pochtaga keladi, uni chop etib olib borish kerak</td></tr>
+<tr><td class="k">Muddat</td><td>bir manba 30 kunlik turizm vizasini ko'rsatadi; ko'rib chiqish odatda bir necha ish kuni</td></tr>
+<tr><td class="k">Eslatma</td><td>viza kirishni kafolatlamaydi: yakuniy qarorni chegarada ICA xodimi qabul qiladi</td></tr>
+</table>
+<div class="warn"><b>Tekshirib oling.</b> Bitta manbada O'zbekiston fuqarolariga qisqa muddatli turizm uchun viza kerak emas deyilgan, boshqa ko'pchilik manbalarda esa kerak. Sayohatdan oldin albatta Singapur immigratsiya idorasi (ICA, ica.gov.sg) sayti yoki elchixonadan tasdiqlang.</div></div>
+<div class="card" style="margin-top:12px"><h4>Reyslar tarixi va rejalari</h4><div class="tl">
+<div><b>2014-aprel</b> — Uzbekistan Airways Changi aeroportiga uchishni boshladi: Singapurning Markaziy Osiyoga birinchi to'g'ridan-to'g'ri aloqasi.</div>
+<div><b>2020</b> — oxirgi to'g'ridan-to'g'ri reys 2020-yil 1-sentabrga rejalashtirilgan edi, so'ng reyslar to'xtagan.</div>
+<div><b>2025-may</b> — O'zbekiston aeroportlari Toshkent–Singapur to'g'ridan-to'g'ri reyslarini qayta ishga tushirish imkoniyatini o'rganmoqda.</div>
+</div><div class="note">Almashinuv bilan uchish uchun Uzbekistan Airways, Qanot Sharq, Centrum Air, Singapore Airlines, Scoot, AirAsia X va boshqa aviakompaniyalar ro'yxatga olingan. Reyslar jadvalini aviachipta saytlarida tekshiring.</div></div></section>
+
+<section class="panel" id="p-xr"><h2>Singapur xaritasi</h2><p class="lead">Asosiy maskanlar joylashuvi. Raqamni yoki ro'yxatdagi nomni bosing.</p>
+<div class="card"><svg id="map" viewBox="0 0 800 400" style="width:100%;height:auto;display:block" role="img" aria-label="Singapur sxematik xaritasi">
+<rect width="800" height="400" rx="14" fill="#0c1730"/>
+<g stroke="#16264a" stroke-width="1"><path d="M0 100H800M0 200H800M0 300H800M200 0V400M400 0V400M600 0V400"/></g>
+<path d="M70 230C80 180 140 150 200 140C260 120 330 105 400 100C470 98 540 110 600 135C660 150 720 175 740 205C745 225 700 245 640 250C560 262 480 275 400 280C320 285 230 285 160 275C100 268 62 255 70 230Z" fill="#1d3a5f" stroke="#4cc9f0" stroke-width="2"/>
+<ellipse cx="385" cy="316" rx="52" ry="12" fill="#1d3a5f" stroke="#4cc9f0" stroke-width="2"/>
+<path d="M300 140C330 150 350 190 370 240" fill="none" stroke="#52d6a1" stroke-width="10" opacity=".25" stroke-linecap="round"/>
+<text x="150" y="215" style="font-size:12px;fill:#6f82ad">G'arb (Jurong)</text>
+<text x="560" y="110" style="font-size:12px;fill:#6f82ad">Shimol-sharq</text>
+<text x="20" y="380" style="font-size:11px;fill:#6f82ad">Sxematik xarita: joylar taxminiy, masshtab saqlanmagan</text>
+<text x="760" y="30" style="font-size:12px;fill:#9aa8c7" text-anchor="middle">↑ N</text>
+<g id="pins"></g></svg>
+<div id="mapd" class="note" style="font-size:14px;color:var(--ink);min-height:70px;margin-top:10px">Raqamni bosing.</div></div>
+<div class="card" style="margin-top:12px"><h4>Maskanlar ro'yxati</h4><div id="plist"></div></div>
+<div class="warn">Xarita sxematik: aniq yo'nalish va masofa uchun Google Maps yoki Grab ilovasidan foydalaning.</div></section>
+
+<section class="panel" id="p-am"><h2>Amaliy ma'lumot</h2><p class="lead">Singapurda yurish, xarid qilish va ob-havo bo'yicha foydali ma'lumotlar.</p>
+<div class="grid">
+<div class="card"><h3>Valyuta</h3><div class="big amb">SGD</div><div class="n">Singapur dollari (S$)</div></div>
+<div class="card"><h3>GST (QQS)</h3><div class="big red">9%</div><div class="n">ko'pchilik tovarlarga qo'shiladi</div></div>
+<div class="card"><h3>GST qaytarish chegarasi</h3><div class="big cy">S$100+</div><div class="n">bitta do'konda (GST bilan), 3 tagacha shu kunlik chek birlashadi</div></div>
+<div class="card"><h3>Eng sernam oylar</h3><div class="big grn">Noy–Yan</div><div class="n">yog'in va momaqaldiroq ko'proq</div></div>
+</div>
+<div class="two"><div class="card"><h4>Transport narxlari (taxminiy)</h4><div id="tp"></div><div class="note">Narxlar 2026-yil ikkinchi darajali manbalardan (S$). Turist-pass: avtobus, MRT va LRT cheksiz. EZ-Link kartasi S$10 (S$5 karta narxi + S$5 hisob). Aksariyat Visa/Mastercard kontaktsiz kartalar va telefon to'lovi to'g'ridan-to'g'ri ishlaydi, narx EZ-Link bilan bir xil.</div></div>
+<div class="card"><h4>GST qaytarish (turistlar)</h4><table>
+<tr><td class="k">Kim oladi</td><td>16 yoshdan katta turistlar</td></tr>
+<tr><td class="k">Minimum</td><td>bitta do'konda S$100 (GST bilan)</td></tr>
+<tr><td class="k">Qanday</td><td>do'konda eTRS so'rang (pasport kerak), aeroportda kioskda tasdiqlang</td></tr>
+<tr><td class="k">Muddat</td><td>xariddan keyin 2 oy ichida samolyotda jo'nash</td></tr>
+<tr><td class="k">Qaytmaydi</td><td>mehmonxona, avtomobil ijarasi va boshqa xizmatlar</td></tr>
+<tr><td class="k">Eslatma</td><td>hamma do'kon qatnashmaydi; soxta deklaratsiya jazolanadi</td></tr>
+</table></div></div>
+<div class="card" style="margin-top:12px"><h4>Ob-havo</h4><table>
+<tr><td class="k">Iqlim</td><td>issiq, nam, yil bo'yi o'xshash; tropik</td></tr>
+<tr><td class="k">Harorat</td><td>kunduzi taxminan 30–34°C, kechasi 24–25°C atrofida</td></tr>
+<tr><td class="k">Eng sernam davr</td><td>noyabrdan yanvargacha (muson)</td></tr>
+<tr><td class="k">Qulay vaqt</td><td>manbalar farq qiladi: ba'zilari iyun–sentabr yoki mart–avgustni, ba'zilari fevral–mart va sentabr–oktabrni tavsiya qiladi</td></tr>
+</table><div class="note">Har doim yomg'ir kiyimi va quyoshdan himoya vositasi oling.</div></div>
+<div class="card" style="margin-top:12px"><h4>Foydali maslahatlar</h4><ul class="src"><li>Singapurga kirishdan oldin SG Arrival Card ni onlayn to'ldiring.</li><li>Gran-pri (oktabr) haftasida mehmonxonalar tez band bo'ladi va narx keskin oshadi.</li><li>Katta maskanlar uchun biletni oldindan onlayn olish arzonroq bo'lishi mumkin.</li><li>Yopiq joylarda kuchli konditsioner bor, yengil kardigan olib yurish foydali.</li></ul></div></section>
+
+<section class="panel" id="p-ma"><h2>Manbalar</h2><div class="bn"><svg viewBox="0 0 800 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="110" fill="#1a2030"/><g><rect x="200" y="30" width="120" height="70" rx="6" fill="#33478a"/><rect x="330" y="20" width="110" height="80" rx="6" fill="#4cc9f0"/><rect x="450" y="35" width="130" height="65" rx="6" fill="#ffb547"/></g><g fill="#10131f" opacity=".6"><rect x="215" y="48" width="80" height="6"/><rect x="215" y="62" width="60" height="6"/><rect x="345" y="38" width="80" height="6"/><rect x="345" y="52" width="60" height="6"/><rect x="465" y="52" width="90" height="6"/><rect x="465" y="66" width="70" height="6"/></g></svg></div>
+<div class="card"><ul class="src">
+<li>Singapur turizm kengashi (STB): turizm daromadi va turistlar 2024 va 2025; Tourism 2040; mehmonxona sohasi</li>
+<li>MTI: Tourism Industry Conference 2025 va 2026 nutqlari; yangi mehmonxonalar bo'yicha parlament javobi; ITB Asia 2025 nutqi</li>
+<li>Singapur hukumatining 2025-yil 3-chorak turizm tahlili (daromad tarkibi)</li>
+<li>Changi Airport Group xabarlari (CNA, Malay Mail orqali)</li>
+<li>CoStar/STR: Gran-pri davridagi mehmonxona natijalari (2025-yil oktabr)</li>
+<li>EdgeProp (Cushman &amp; Wakefield, DBS): mehmonxona bozori 2026; HVS «In Focus: Singapore 2026»</li>
+<li>Statista (STB ma'lumotlari): xonalar fondi va hajm bo'yicha taqsimot</li>
+<li>Mandai, Sentosa (SDC), Time Out Singapore, METT factsheet: yangi maskanlar va mehmonxonalar</li>
+<li>formula1.com, Cathay Pacific, Honeycombers: Gran-pri sanalari; Headout: bilet narxlari (taxminiy)</li>
+<li>LTA, SimplyGo, publictransportguide.com: transport narxlari; IRAS, Singapur bojxonasi, VisitSingapore: GST qaytarish; Met Office, Scott Dunn, Intrepid: iqlim</li>
+<li>ICA, Singapur tashqi ishlar vazirligi, Entry.com, Visarequirements.info: viza; Skyscanner, FlightConnections, Trip.com, UzA, Kun.uz: reyslar</li>
+</ul><div class="note">2026 raqamlari prognoz. Yakuniy 2026-yil ma'lumotlari chiqqach yangilash kerak. Raqamlar 2026-yil dekabr holatida tekshirilgan. Viza va reyslar ma'lumoti tez o'zgaradi, rasmiy manbadan tasdiqlang.</div></div></section>
+</main>
+</div>
+
+<script>
+(function(){
+  var C={red:'#ff4d5e',amb:'#ffb547',cy:'#4cc9f0',grn:'#52d6a1',dim:'#33456f'};
+  function bars(id,items){
+    var s=document.getElementById(id),W=400,H=220,pl=10,pb=28,pt=24,n=items.length,mx=Math.max.apply(null,items.map(function(i){return i.v}))*1.12,bw=(W-pl*2)/n,h='';
+    items.forEach(function(it,i){
+      var bh=(H-pb-pt)*it.v/mx,x=pl+i*bw+bw*.17,w=bw*.66,y=H-pb-bh;
+      h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+bh+'" rx="6" fill="'+it.c+'"'+(it.f?' fill-opacity=".45" stroke="'+it.c+'" stroke-dasharray="4 3"':'')+'/>';
+      h+='<text class="val" x="'+(x+w/2)+'" y="'+(y-7)+'" text-anchor="middle">'+(it.t||String(it.v).replace('.',','))+'</text>';
+      h+='<text x="'+(x+w/2)+'" y="'+(H-9)+'" text-anchor="middle">'+it.l+'</text>';
+    });
+    s.innerHTML=h+'<line x1="'+pl+'" x2="'+(W-pl)+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="#233152"/>';
+  }
+  bars('c1',[{l:'2019',v:19.1,c:C.dim},{l:'2024',v:16.5,c:C.cy},{l:'2025',v:16.9,c:C.red},{l:'2026 prognoz',v:17.5,t:'17–18',c:C.amb,f:1}]);
+  bars('c2',[{l:'2024',v:29.8,c:C.cy},{l:'2025',v:32.8,c:C.red},{l:'2026 prog.',v:31.75,t:'31–32,5',c:C.amb,f:1},{l:'2040 maqsad',v:48.5,t:'47–50',c:C.grn,f:1}]);
+  bars('c3',[{l:'2019',v:86.9,c:C.dim},{l:'2024',v:81.4,c:C.cy},{l:'2025',v:81.9,c:C.red}]);
+
+  var s4=document.getElementById('c4'),segs=[['Kichik',55.8,C.cy],['O\'rta',21.2,C.amb],['Katta',23.0,C.red]],cx=110,cy=105,r=70,ang=-Math.PI/2,h='';
+  segs.forEach(function(g){
+    var a2=ang+g[1]/100*2*Math.PI,x1=cx+r*Math.cos(ang),y1=cy+r*Math.sin(ang),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+    h+='<path d="M'+x1+' '+y1+' A'+r+' '+r+' 0 '+(g[1]>50?1:0)+' 1 '+x2+' '+y2+'" fill="none" stroke="'+g[2]+'" stroke-width="28"/>';ang=a2;
+  });
+  h+='<text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" class="val" style="font-size:15px">2023</text>';
+  segs.forEach(function(g,i){h+='<rect x="230" y="'+(60+i*34)+'" width="14" height="14" rx="4" fill="'+g[2]+'"/><text x="252" y="'+(72+i*34)+'" style="font-size:13px;fill:#eaf0ff">'+g[0]+' — '+String(g[1]).replace('.',',')+'%</text>'});
+  s4.innerHTML=h;
+
+  function fmt(v){return String(v).replace('.',',')}
+  function hb(el,rows,max,unit,color){
+    var box=document.getElementById(el);
+    rows.forEach(function(r){
+      var d=document.createElement('div');d.className='hbar';
+      d.innerHTML='<span>'+r[0]+'</span><div class="t"><i style="background:'+(r[2]||color)+'"></i></div><b>'+(typeof r[1]==='number'?fmt(r[1]):r[1])+unit+'</b>';
+      box.appendChild(d);
+      var i=d.querySelector('i');requestAnimationFrame(function(){setTimeout(function(){i.style.width=Math.min(100,(r[3]||r[1])/max*100)+'%'},60)});
+    });
+  }
+  hb('mk1',[['Xitoy',3.1],['Indoneziya',2.4],['Malayziya',1.3],['Avstraliya',1.3],['Hindiston',1.2]],3.5,' mln',C.red);
+  hb('goal',[['2024',29.8],['2025',32.8],['2026 prog.','31–32,5',C.amb,31.75],['2040 maqsad','47–50',C.grn,48.5]],50,'',C.cy);
+  hb('g24',[['Ko\'ngilochar',25],['Mehmonxona',17],['Ovqatlanish',6],['Xarid',5]],30,'%',C.amb);
+  hb('trm',[['Xitoy 2024',3.58],['Xitoy 2025*',3.68],['Indoneziya 2024',2.13],['Indoneziya 2025*',2.09],['Avstraliya 2024',1.44],['Avstraliya 2025*',1.54]],4,'',C.cy);
+  var tn=document.querySelector('#trm').closest('.card').querySelector('.note');
+  tn.textContent+=' * yanvar–sentabr.';
+
+  var dv=document.getElementById('dv');
+  [['Ovqatlanish',71.0,C.grn],['Ko\'ngilochar',1.2,C.cy],['Mehmonxona',-7.0,C.red],['Xarid',-7.8,C.red]].forEach(function(r){
+    var d=document.createElement('div');d.className='hbar dv';
+    var w=r[1]>=0?(r[1]/75*86):(Math.abs(r[1])/10*14);
+    var pos=r[1]>=0?'left:14%':'right:'+(100-14)+'%';
+    d.innerHTML='<span>'+r[0]+'</span><div class="t"><i style="background:'+r[2]+';'+pos+';width:'+w+'%;height:12px"></i></div><b>'+(r[1]>0?'+':'')+fmt(r[1])+'%</b>';
+    dv.appendChild(d);
+  });
+
+  var data=[
+    ['Marina Bay Sands','Marina Bay',2200,'Las Vegas Sands guruhi; manbalarda xonalar soni 1 850 dan 2 561 gacha farq qiladi'],
+    ['The Ritz-Carlton, Millenia Singapore','Marina Bay',608,'hashamatli'],
+    ['Mandarin Oriental, Singapore','Marina Bay',510,'Mandarin Oriental guruhi (ba\'zi manbalarda 527)'],
+    ['The Fullerton Bay Hotel','Marina Bay',100,'suv bo\'yidagi butik mehmonxona'],
+    ['Raffles Singapore','Civic District',115,'1887-yildan; faqat syuitlar; 2019-yilda qayta tiklangan'],
+    ['Capella Singapore','Sentosa oroli',null,'kurort uslubidagi hashamatli mehmonxona'],
+    ['Mandai Rainforest Resort by Banyan Tree','Mandai',338,'2025-yil noyabrda ochilgan; Banyan Group ning 100-kurorti'],
+    ['The Laurus','Resorts World Sentosa',183,'faqat syuitlar'],
+    ['Raffles Sentosa Singapore','Sentosa oroli',null,'birinchi to\'liq villali mehmonxona, 2025-mart'],
+    ['Mercure va boshqa xalqaro brendlar','Singapur bo\'ylab',null,'batafsil ro\'yxat uchun Mehmonxonalar litsenziya kengashi reyestriga qarang']
+  ];
+  var tb=document.querySelector('#reg tbody'),q=document.getElementById('q');
+  function draw(){
+    var s=q.value.trim().toLowerCase(),h='';
+    data.forEach(function(r){
+      var line=r.join(' ').toLowerCase();
+      if(!s||line.indexOf(s)>-1)h+='<tr class="hr" data-n="'+r[0].replace(/"/g,'')+'" tabindex="0"><td><b>'+r[0]+'</b> <span class="pill">batafsil ›</span></td><td>'+r[1]+'</td><td>'+(r[2]?String(r[2]).replace(/\B(?=(\d{3})+(?!\d))/g,' '):'—')+'</td><td style="color:var(--mut)">'+r[3]+'</td></tr>';
+    });
+    tb.innerHTML=h||'<tr><td colspan="4" style="color:var(--mut)">Hech narsa topilmadi.</td></tr>';
+  }
+  var D={
+  'Marina Bay Sands':{r:'Marina Bay',y:'2010-yilda ochilgan',a:['Uchta ulkan minora, tepasida kema shaklidagi SkyPark (57-qavat)','Tepadagi cheksiz basseyn (infinity pool) mehmonxona mehmonlari uchun','Ichida kazino, savdo markazi, ko\'rgazma va anjuman zallari','Singapurning eng taniqli belgilaridan biri'],m:'Xonalar soni manbaga qarab 1 850 dan 2 561 gacha ko\'rsatiladi.'},
+  'The Ritz-Carlton, Millenia Singapore':{r:'Marina Bay',y:'1996-yilda ochilgan',a:['608 xona va syuit, ko\'rfaz va shahar manzarasi','Hashamatli (luxury) segment','Marina Bay biznes va savdo markazlariga yaqin'],m:'Ochilgan yil umumiy ma\'lumot, rasmiy saytdan tekshiring.'},
+  'Mandarin Oriental, Singapore':{r:'Marina Bay',y:'1987-yilda ochilgan',a:['≈ 510 xona (ba\'zi manbalarda 527)','Mandarin Oriental guruhining Singapurdagi mehmonxonasi','Ko\'rfaz tomonga qaragan xonalar'],m:'Ochilgan yil umumiy ma\'lumot, rasmiy saytdan tekshiring.'},
+  'The Fullerton Bay Hotel':{r:'Marina Bay',y:'2010-yilda ochilgan',a:['100 xonali butik mehmonxona, suv bo\'yida','Tomidagi bar va ko\'rfaz manzarasi bilan mashhur','Marina Bay Sands ro\'parasida'],m:'Ochilgan yil umumiy ma\'lumot, rasmiy saytdan tekshiring.'},
+  'Raffles Singapore':{r:'Civic District',y:'1887-yilda tashkil topgan',a:['Faqat syuitlardan iborat (≈ 115 ta), tarixiy yodgorlik','2019-yilda qayta tiklangan','Mashhur «Long Bar» va «Singapore Sling» kokteyli bilan bog\'liq'],m:'Kokteyl va bar haqidagi ma\'lumot umumiy bilim, rasmiy saytdan tekshiring.'},
+  'Capella Singapore':{r:'Sentosa oroli',y:'2009-yilda ochilgan',a:['Kurort uslubidagi hashamatli mehmonxona','Sentosa orolida, yashil hudud ichida','Tarixiy mustamlaka binolari va zamonaviy qanot'],m:'Xonalar soni va ochilish yili tasdiqlanmagan, rasmiy saytdan tekshiring.'},
+  'Mandai Rainforest Resort by Banyan Tree':{r:'Mandai',y:'2025-yil noyabrda ochilgan',a:['338 xona, yomg\'ir o\'rmoni ichida','Banyan Group ning 100-kurorti','Mandai yovvoyi tabiat qo\'riqxonasiga yaqin'],m:''},
+  'The Laurus':{r:'Resorts World Sentosa',y:'2025',a:['183 ta syuit','Resorts World Sentosa kurorti tarkibida'],m:''},
+  'Raffles Sentosa Singapore':{r:'Sentosa oroli',y:'2025-yil mart',a:['Singapurdagi birinchi to\'liq villali mehmonxona','Sentosa orolida joylashgan'],m:'Villalar soni manbalarda topilmadi.'},
+  'Mercure va boshqa xalqaro brendlar':{r:'Singapur bo\'ylab',y:'',a:['Xalqaro tarmoq mehmonxonalari ko\'p, o\'rta narx segmentida','To\'liq ro\'yxat: Mehmonxonalar litsenziya kengashi reyestri (data.gov.sg)'],m:'Alohida mehmonxona ma\'lumoti keltirilmagan.'}};
+  var det=document.getElementById('det');
+  function show(n){
+    var x=D[n],r=data.filter(function(a){return a[0]===n})[0];if(!x||!r)return;
+    det.innerHTML='<h4>'+n+'</h4><div class="stats"><span>Hudud <b>'+x.r+'</b></span>'+(x.y?'<span><b>'+x.y+'</b></span>':'')+'<span>Xonalar <b>'+(r[2]?String(r[2]).replace(/\B(?=(\d{3})+(?!\d))/g,' '):'ma\'lum emas')+'</b></span></div><ul class="src">'+x.a.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'+(x.m?'<div class="note">'+x.m+'</div>':'');
+    det.style.display='block';det.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  tb.addEventListener('click',function(e){var t=e.target.closest('tr.hr');if(t)show(t.dataset.n)});
+  tb.addEventListener('keydown',function(e){if(e.key==='Enter'){var t=e.target.closest('tr.hr');if(t)show(t.dataset.n)}});
+  q.addEventListener('input',draw);draw();
+
+
+  var PL=[
+   ['Changi aeroporti va Jewel',715,200,'Sharqda. 2025-yilda 69,98 mln yo\'lovchi qabul qilgan (rekord). Jewel — aeroport ichidagi savdo va bog\' majmuasi.'],
+   ['Marina Bay Sands',430,262,'Ko\'rfaz bo\'yida, 2010-yilda ochilgan; tepasida SkyPark. Atrofda Ritz-Carlton, Mandarin Oriental va Fullerton Bay mehmonxonalari.'],
+   ['Gardens by the Bay',468,272,'Ko\'rfaz bog\'i; Cloud Forest va Flower Dome oranjereyalari, Supertree Grove. Taxminiy kirish S$60 dan (qaysi majmua bo\'yicha).'],
+   ['Orchard Road',385,222,'Asosiy savdo ko\'chasi. 2027-yilda yangi Fan markazi va NoMad mehmonxonasi rejalashtirilgan.'],
+   ['Botanika bog\'i',350,208,'Shahar markazidagi tarixiy bog\' va Milliy orxideya bog\'i.'],
+   ['Chinatown',392,256,'Tarixiy xitoy mahallasi, bozorlar va oziq-ovqat markazlari.'],
+   ['Little India',425,236,'Hind madaniyati mahallasi: bozorlar, ibodatxonalar, restoranlar.'],
+   ['Sentosa oroli',385,316,'Dam olish oroli: Universal Studios, Resorts World, plyajlar. 2026-iyulda Brani bilan birlashtiruvchi «Greater Sentosa» bosh rejasi e\'lon qilindi. Skyslides 2026-iyun.'],
+   ['Mandai yovvoyi tabiat qo\'riqxonasi',390,132,'Shimolda: Singapur hayvonot bog\'i va boshqa parklar; to\'liq ochilish 2026-29-may. Banyan Tree kurorti (338 xona).'],
+   ['Marina Bay Gran-pri trassasi',445,248,'F1 Singapur Gran-prisi ko\'cha trassasi (4,927 km). 2026: 9–11 oktabr, 2027: 8–10 oktabr.']
+  ];
+  var pins=document.getElementById('pins'),md=document.getElementById('mapd'),pl=document.getElementById('plist'),NS='http://www.w3.org/2000/svg';
+  function pick(i){
+    var P=PL[i];md.innerHTML='<b style="font-size:16px">'+(i+1)+'. '+P[0]+'</b><br>'+P[3];
+    pins.querySelectorAll('g').forEach(function(g,k){g.querySelector('circle').setAttribute('fill',k===i?'#ffb547':'#ff4d5e')});
+  }
+  PL.forEach(function(P,i){
+    var g=document.createElementNS(NS,'g');g.style.cursor='pointer';g.setAttribute('tabindex','0');
+    g.innerHTML='<circle cx="'+P[1]+'" cy="'+P[2]+'" r="11" fill="#ff4d5e" stroke="#fff" stroke-width="1.5"/><text x="'+P[1]+'" y="'+(P[2]+4)+'" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:11px">'+(i+1)+'</text>';
+    g.addEventListener('click',function(){pick(i)});g.addEventListener('keydown',function(e){if(e.key==='Enter')pick(i)});pins.appendChild(g);
+    var b=document.createElement('button');b.className='plb';b.textContent=(i+1)+'. '+P[0];b.addEventListener('click',function(){pick(i);document.getElementById('map').scrollIntoView({behavior:'smooth',block:'nearest'})});pl.appendChild(b);
+  });
+  hb('tp',[['EZ-Link karta',10],['Turist-pass 1 kun',17],['Turist-pass 3 kun',29],['Turist-pass 5 kun',45]],50,' S$',C.cy);
+  var btns=document.querySelectorAll('nav button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+b.dataset.t)});
+    window.scrollTo({top:0});
+  })});
+})();
+</script>
+</body>
+</html>
